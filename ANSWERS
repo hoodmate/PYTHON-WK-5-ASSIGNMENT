@@ -1,0 +1,73 @@
+# Base class
+class Device:
+    def __init__(self, brand, model):
+        self.brand = brand
+        self.model = model
+    
+    def device_info(self):
+        return f"{self.brand} {self.model}"
+
+# Derived class (Inheritance)
+class Smartphone(Device):
+    def __init__(self, brand, model, os, storage):
+        super().__init__(brand, model)  # calling parent constructor
+        self.__os = os        # Encapsulation (private attribute)
+        self.storage = storage
+
+    # Getter for encapsulated attribute
+    def get_os(self):
+        return self.__os
+    
+    # Setter for encapsulated attribute
+    def set_os(self, new_os):
+        self.__os = new_os
+    
+    def call(self, number):
+        print(f"Calling {number} from {self.device_info()}... 📞")
+
+    def install_app(self, app):
+        print(f"Installing {app} on {self.device_info()}... 📱")
+
+
+# Example usage
+phone1 = Smartphone("Samsung", "Galaxy S24", "Android", "256GB")
+phone2 = Smartphone("Apple", "iPhone 15", "iOS", "512GB")
+
+phone1.call("+254700000000")
+phone2.install_app("WhatsApp")
+
+print("Phone 1 OS:", phone1.get_os())
+phone1.set_os("Android 15")  # Changing OS
+print("Phone 1 Updated OS:", phone1.get_os())
+
+
+
+
+# Base class
+class Vehicle:
+    def move(self):
+        pass  # Method to be overridden
+
+# Derived classes
+class Car(Vehicle):
+    def move(self):
+        print("Driving 🚗")
+
+class Plane(Vehicle):
+    def move(self):
+        print("Flying ✈️")
+
+class Boat(Vehicle):
+    def move(self):
+        print("Sailing 🚤")
+
+class Bicycle(Vehicle):
+    def move(self):
+        print("Pedaling 🚴")
+
+# Example usage (Polymorphism)
+vehicles = [Car(), Plane(), Boat(), Bicycle()]
+
+for v in vehicles:
+    v.move()
+
